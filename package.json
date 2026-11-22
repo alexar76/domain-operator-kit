@@ -1,10 +1,10 @@
 {
   "name": "@aimarket/domain-operator-kit",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Independent domain sellers for AI agents: signed capabilities, fixed markup, durable orders and pluggable registrars.",
   "license": "MIT",
+  "homepage": "https://domains.modelmarket.dev/",
   "engines": {
     "node": ">=22.13"
   },
@@ -15,6 +15,24 @@
   },
   "bin": {
     "domain-rails": "./bin/domain-rails.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "spec",
+    "examples",
+    "scripts",
+    "vendor",
+    "README.md",
+    "NOTICE.md",
+    "LICENSE",
+    "PROTOCOL.md",
+    "SUPPLIERS.md",
+    "OPERATIONS.md",
+    ".env.example"
+  ],
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "start": "node src/server.js",

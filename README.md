@@ -153,6 +153,6 @@ No automatic expiry notifications, renewal scheduler, owner-key recovery or gene
 
 Canonical source is `domain-kit/` in the AIMarket monorepo. The GitHub satellite is [alexar76/domain-operator-kit](https://github.com/alexar76/domain-operator-kit). From the monorepo root the same commands are `npm test --prefix domain-kit` (and `npm run check --prefix domain-kit`). A Node 22/24 CI workflow, Docker/Compose definitions and local branding assets are included. The workflow is prepared; this README does not claim it has run on GitHub. The local test badge links to a dated verification record.
 
-This package remains `private:true` to prevent accidental npm publication. No hosted demo or published package is implied by the quickstart.
+Install from npm: `npm i @aimarket/domain-operator-kit`. The public demo at [domains.modelmarket.dev](https://domains.modelmarket.dev/) runs in demo mode and registers nothing.
 
 MIT licensed. Base payment reconciliation was adapted from the AIMarket eSIM operator kit; see [NOTICE.md](NOTICE.md).

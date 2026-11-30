@@ -1,7 +1,7 @@
 // Direct registration into the operator's own Porkbun account.
 // This does not enable live selling or change the sandbox-only supplier adapter.
 import { randomUUID } from 'node:crypto';
-import { canonical, digest } from './core.js';
+import { canonical, credentialFingerprint, digest } from './core.js';
 
 const BASE = 'https://api.porkbun.com/api/json/v3';
 const WINDOW = 23 * 60 * 60 * 1000;
@@ -11,7 +11,7 @@ export class OwnerPilot {
     if (!/^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]\.click$/.test(domain)) throw Error('pilot_requires_click_domain');
     if (!Number.isInteger(maxCents) || maxCents < 1 || maxCents > 300) throw Error('maximum_budget_300_cents');
     Object.assign(this, { apiKey, secretKey, domain, maxCents, store, fetchImpl, now });
-    const binding = { account: digest(apiKey), domain, maxCents };
+    const binding = { account: credentialFingerprint(apiKey), domain, maxCents };
     const prior = store.get('owner-pilot', 'binding');
     if (prior && canonical(prior) !== canonical(binding)) throw Error('pilot_binding_changed');
     if (!prior) store.put('owner-pilot', 'binding', binding);

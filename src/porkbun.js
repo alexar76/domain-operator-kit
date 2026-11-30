@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { SupplierError } from './providers.js';
-import { canonical, digest, dollars, units, splitDomain, fail } from './core.js';
+import { canonical, credentialFingerprint, digest, dollars, units, splitDomain, fail } from './core.js';
 
 const BASE = 'https://api.porkbun.com/api/json/v3';
 // Porkbun guarantees replay for 24h. Leave an hour for clock skew/transport delay.
@@ -25,7 +25,7 @@ export function porkbun({ apiKey, secretKey, sandbox = true, tlds = ['com', 'net
   if (!/^pk1_sb_[a-f0-9]+$/.test(apiKey || '') || !/^sk1_sb_[a-f0-9]+$/.test(secretKey || '')) throw Error('Porkbun requires a sandbox API key and secret key');
   if (!store) throw Error('Porkbun requires a durable Store');
   if (tlds.some(t => !['com', 'net', 'org'].includes(t))) throw Error('Porkbun supports com/net/org only');
-  const identity = digest(apiKey), prior = store.get('meta', 'porkbun-account');
+  const identity = credentialFingerprint(apiKey), prior = store.get('meta', 'porkbun-account');
   if (prior && prior.identity !== identity) throw Error('Porkbun account changed; use a separate data directory');
   if (!prior) store.put('meta', 'porkbun-account', { identity });
   const domainPath = domain => { splitDomain(domain, tlds); return encodeURIComponent(domain); };

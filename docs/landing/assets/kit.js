@@ -126,7 +126,7 @@ export function languages(T, onChange) {
     const asked = new URLSearchParams(location.search).get("lang");
     if (langs.includes(asked)) return asked;
     try { const saved = localStorage.getItem("domains-lang"); if (langs.includes(saved)) return saved; } catch { /* no storage */ }
-    return (navigator.languages || [navigator.language]).map((l) => String(l).slice(0, 2)).find((l) => langs.includes(l)) || "en";
+    return "en";
   };
   const apply = (l) => {
     lang = l;

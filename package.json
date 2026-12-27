@@ -1,6 +1,6 @@
 {
   "name": "@aimarket/domain-operator-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Independent domain sellers for AI agents: signed capabilities, fixed markup, durable orders and pluggable registrars.",
   "license": "MIT",
